@@ -13,4 +13,13 @@
      name: apache2
      state: started
     when: ansible_os_family == "Debian"
-
+  - name: i want to install httpd on redhat nodes
+    yum:
+     name: httpd
+     state: present
+    when: ansible_os_family == "RedHat"
+  - name: i want to start httpd webserver on redhat nodes
+    service:
+     name: httpd
+     state: started
+    when: ansible_os_family == "RedHat"
